@@ -168,14 +168,18 @@
       t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
     document.documentElement.setAttribute('data-theme', t);
+    var l = document.createElement('link');
+    l.rel = 'preload'; l.as = 'image'; l.setAttribute('fetchpriority', 'high');
+    l.href = 'images/logo-' + t + '.webp';
+    document.head.appendChild(l);
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#F6F4F0;--surface:#FFFFFF;--text:#161615;--muted:#5C5A55;--line:#DDD9D1;--accent:#A84E00;--accent-hover:#8F4200;--accent-ink:#FFFFFF;--ok:#2F7A3E;--pad:clamp(20px,4vw,40px)}
-[data-theme="dark"]{--bg:#121211;--surface:#1B1B1A;--text:#EDEBE6;--muted:#A3A09A;--line:#2E2D2B;--accent:#FF8000;--accent-hover:#FF9A3D;--accent-ink:#121211;--ok:#6CC27F}
+:root{--bg:#F6F4F0;--surface:#FFFFFF;--text:#161615;--muted:#5C5A55;--line:#DDD9D1;--accent:#A84E00;--accent-hover:#8F4200;--accent-ink:#FFFFFF;--pad:clamp(20px,4vw,40px)}
+[data-theme="dark"]{--bg:#121211;--surface:#1B1B1A;--text:#EDEBE6;--muted:#A3A09A;--line:#2E2D2B;--accent:#FF8000;--accent-hover:#FF9A3D;--accent-ink:#121211}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
@@ -192,10 +196,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 h2.title{margin:0;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.02em}
 em{font-style:italic}
-/* logo swap */
-.hero h1 .logo-dark{display:none}
-[data-theme="dark"] .hero h1 .logo-light{display:none}
-[data-theme="dark"] .hero h1 .logo-dark{display:block}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* nav */
 header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
 nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -211,27 +212,31 @@ nav{height:64px;display:flex;align-items:center;justify-content:space-between;ga
 [data-theme="dark"] .icon-sun{display:block}
 @media (max-width:640px){.hide-sm{display:none}}
 /* hero */
-.hero{padding-top:clamp(48px,8vw,112px);padding-bottom:clamp(64px,8vw,96px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(40px,6vw,80px)}
-.hero-text{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:28px}
-.hero h1{margin:0;line-height:0}
-.hero h1 img{display:block;width:clamp(280px,46vw,580px);max-width:100%;height:auto}
-.lead{margin:0;max-width:34ch;font-size:clamp(18px,1.6vw,21px);line-height:1.55}
-.btns{display:flex;flex-wrap:wrap;gap:12px;padding-top:4px}
-.btn{height:48px;padding:0 24px;display:inline-flex;align-items:center;gap:8px;border-radius:4px;font-size:15px;font-weight:600}
-.btn:hover{text-decoration:none}
-.btn-primary{background:var(--accent);color:var(--accent-ink)}
-.btn-primary:hover{background:var(--accent-hover)}
-.btn-secondary{border:1px solid var(--text);color:var(--text)}
-.btn-secondary:hover{background:var(--text);color:var(--bg)}
-.hero figure{flex:1 1 320px;margin:0;min-width:0;max-width:460px}
+.hero{padding-top:clamp(32px,8vw,112px);padding-bottom:clamp(48px,8vw,96px);display:grid;gap:40px}
+.hero-text{min-width:0;display:flex;flex-direction:column;gap:20px}
+.hero h1{position:relative;margin:0;line-height:0}
+.hero-logo{display:block;width:clamp(240px,40vw,480px);max-width:100%;aspect-ratio:720/505;background:url(images/logo-light.webp) center/contain no-repeat}
+[data-theme="dark"] .hero-logo{background-image:url(images/logo-dark.webp)}
+.lead{margin:0;max-width:36ch;font-size:clamp(18px,1.6vw,21px);line-height:1.55}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;max-width:480px}
+.btn{height:48px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:4px;font-size:15px;font-weight:600;white-space:nowrap;background:var(--accent);color:var(--accent-ink)}
+.btn:hover{text-decoration:none;background:var(--accent-hover)}
+.text-link{align-self:flex-start;min-height:44px;display:inline-flex;align-items:center;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.hero figure{margin:0;min-width:0;max-width:460px}
 .hero figure img{display:block;width:100%;aspect-ratio:2/3;height:auto;object-fit:cover;object-position:60% 40%;background:var(--surface)}
 .hero figcaption{margin-top:12px;font-size:13px;color:var(--muted)}
+@media (min-width:640px){
+.hero{grid-template-columns:minmax(0,1fr) clamp(220px,34vw,380px);align-items:end;gap:clamp(32px,6vw,80px)}
+.hero-text{gap:28px}
+}
 /* selected work */
 .selected > .wrap{padding-top:clamp(48px,6vw,72px)}
 .row-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:32px}
 .grid{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,12px)}
 @media (min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.grid img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 30%;background:var(--surface)}
+.grid a{position:relative;display:block}
+.grid a:hover img{opacity:.88}
+.grid img{transition:opacity .2s;display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 30%;background:var(--surface)}
 /* doors */
 .work-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:40px}
 .work-head p{margin:0;max-width:40ch;font-size:16px;line-height:1.6;color:var(--muted)}
@@ -240,12 +245,10 @@ nav{height:64px;display:flex;align-items:center;justify-content:space-between;ga
 .door:hover{text-decoration:none}
 .door img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;background:var(--surface);transition:opacity .2s}
 .door:hover img{opacity:.88}
-.door-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .door h3{margin:0 0 8px;font-size:36px;line-height:1.05}
 .door p{margin:0;font-size:16px;line-height:1.6;color:var(--muted);max-width:42ch}
-.pill{flex:none;display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;color:var(--text);white-space:nowrap}
-.dot{width:8px;height:8px;border-radius:999px;background:var(--ok)}
-@media (max-width:480px){.door-meta{flex-direction:column}}
+.door-cue{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:16px;font-weight:600;color:var(--accent)}
+.door:hover .door-cue{text-decoration:underline;text-underline-offset:4px}
 /* two-col lists */
 .split{display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px)}
 .split-side{flex:1 1 280px;min-width:0}
@@ -285,7 +288,7 @@ nav{height:64px;display:flex;align-items:center;justify-content:space-between;ga
 footer{border-top:1px solid var(--line)}
 footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
 footer a{color:var(--muted)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.door img{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.door img,.grid img{transition:none}}
 </style>
 </head>
 <body>
@@ -313,40 +316,20 @@ footer a{color:var(--muted)}
     <div class="hero-text">
       <p class="label" style="margin:0">Photographer &amp; videographer · San Antonio, TX</p>
       <h1 id="hero-title">
-        <img class="logo-light" src="images/logo-light.webp" fetchpriority="high" width="720" height="505" alt="Enrique Lopez">
-        <img class="logo-dark" src="images/logo-dark.webp" width="720" height="505" alt="Enrique Lopez">
+        <span class="sr">Enrique Lopez</span>
+        <span class="hero-logo" aria-hidden="true"></span>
       </h1>
-      <p class="lead">Hi, I'm Enrique. I strive to bring rad work to actualization, finding inspiration in art, architecture, city streets and awesome people.</p>
+      <p class="lead">Hi, I'm Enrique. I photograph homes, people and fashion, and make rad listing videos across San Antonio and beyond.</p>
       <div class="btns">
-        <a href="#contact" class="btn btn-primary">Get in touch</a>
-        <a href="#work" class="btn btn-secondary">See the work
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-        </a>
+        <a href="https://www.sarealestatephoto.com" class="btn">Real estate media</a>
+        <a href="https://www.enriquelopezphoto.com" class="btn">Portrait &amp; fashion</a>
       </div>
+      <a href="#contact" class="text-link">Get in touch</a>
     </div>
     <figure>
       <img src="images/portrait.webp" fetchpriority="high" width="863" height="1294" alt="Enrique Lopez smiling, seated on a wooden stool in a white studio corner">
       <figcaption>Freelancing since 2012</figcaption>
     </figure>
-  </section>
-
-  <section class="section selected" aria-labelledby="selected-title">
-    <div class="wrap">
-      <div class="row-head">
-        <h2 id="selected-title" class="label" style="margin:0">Selected work</h2>
-        <span style="font-size:14px;color:var(--muted)">Real estate · Portrait · Fashion</span>
-      </div>
-      <ul class="grid">
-        <li><img src="images/re-living-1200.webp" srcset="images/re-living-600.webp 600w, images/re-living-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1199" height="1600" loading="lazy" style="object-position:50% 60%" alt="Bright modern living room with a linen sofa, sheer curtains and a glass door to a balcony"></li>
-        <li><img src="images/portrait-shades-1200.webp" srcset="images/portrait-shades-600.webp 600w, images/portrait-shades-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1200" height="1500" loading="lazy" alt="Close-up portrait of a woman in dark sunglasses and gold hoop earrings, finger to her cheek, on a dark backdrop"></li>
-        <li><img src="images/re-exterior-1200.webp" srcset="images/re-exterior-600.webp 600w, images/re-exterior-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1200" height="1500" loading="lazy" style="object-position:50% 50%" alt="Front exterior of a two-story limestone and brick home under a clear blue sky"></li>
-        <li><img src="images/fashion-vanne-1200.webp" srcset="images/fashion-vanne-600.webp 600w, images/fashion-vanne-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1200" height="1500" loading="lazy" alt="Black and white fashion portrait of Vanne in window light and shadow"></li>
-        <li><img src="images/re-dining-1200.webp" srcset="images/re-dining-600.webp 600w, images/re-dining-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1200" height="1500" loading="lazy" style="object-position:50% 50%" alt="Dining room with a vaulted black accent wall, wood table set for six and a fiddle-leaf fig"></li>
-        <li><img src="images/portrait-mint-1200.webp" srcset="images/portrait-mint-600.webp 600w, images/portrait-mint-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1199" height="1500" loading="lazy" alt="Close-up portrait of a woman with sleek center-parted hair glancing to the side, on a pale blue backdrop"></li>
-        <li><img src="images/re-fireplace-1200.webp" srcset="images/re-fireplace-600.webp 600w, images/re-fireplace-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1200" height="1500" loading="lazy" style="object-position:50% 50%" alt="Living room with a limestone fireplace, built-in wood cabinets and tall windows onto a deck"></li>
-        <li><img src="images/fashion-velvet-1200.webp" srcset="images/fashion-velvet-600.webp 600w, images/fashion-velvet-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1200" height="1600" loading="lazy" style="object-position:60% 30%" alt="Fashion portrait of a woman in a black velvet dress leaning against a vintage sofa"></li>
-      </ul>
-    </div>
   </section>
 
   <section id="work" class="section" aria-labelledby="work-title">
@@ -358,25 +341,40 @@ footer a{color:var(--muted)}
       <div class="doors">
         <a class="door" href="https://www.sarealestatephoto.com">
           <img src="images/door-re-1600.webp" srcset="images/door-re-800.webp 800w, images/door-re-1600.webp 1600w" sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 100vw" width="1600" height="1200" loading="lazy" alt="Living room with a vaulted ceiling, black accent wall, large sectional sofa and a tiled fireplace">
-          <div class="door-meta">
-            <div>
-              <h3 class="serif">Real Estate Media</h3>
-              <p>Listing photography, video and aerials for agents and homeowners in San Antonio.</p>
-            </div>
-            <span class="pill"><span class="dot" aria-hidden="true"></span>sarealestatephoto.com →</span>
+          <div>
+            <h3 class="serif">Real Estate Media</h3>
+            <p>Listing photography, video and aerials for agents and homeowners in San Antonio.</p>
+            <span class="door-cue">View portfolio <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </a>
         <a class="door" href="https://www.enriquelopezphoto.com">
           <img src="images/door-pf-1600.webp" srcset="images/door-pf-800.webp 800w, images/door-pf-1600.webp 1600w" sizes="(min-width: 1200px) 560px, (min-width: 900px) 45vw, 100vw" width="1600" height="1200" loading="lazy" alt="Black and white fashion photo of a woman in an off-shoulder lace top and pleated trousers, posing on a gravel rail yard beneath limestone bluffs">
-          <div class="door-meta">
-            <div>
-              <h3 class="serif">Portrait &amp; Fashion</h3>
-              <p>Portraits, fashion and editorial work with awesome people.</p>
-            </div>
-            <span class="pill"><span class="dot" aria-hidden="true"></span>enriquelopezphoto.com →</span>
+          <div>
+            <h3 class="serif">Portrait &amp; Fashion</h3>
+            <p>Portraits, fashion and editorial work with awesome people.</p>
+            <span class="door-cue">View portfolio <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="section selected" aria-labelledby="selected-title">
+    <div class="wrap">
+      <div class="row-head">
+        <h2 id="selected-title" class="label" style="margin:0">Selected work</h2>
+        <span style="font-size:14px;color:var(--muted)">Real estate · Portrait · Fashion</span>
+      </div>
+      <ul class="grid">
+        <li><a href="https://www.sarealestatephoto.com"><img src="images/re-living-1200.webp" srcset="images/re-living-600.webp 600w, images/re-living-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1199" height="1600" loading="lazy" style="object-position:50% 60%" alt="Bright modern living room with a linen sofa, sheer curtains and a glass door to a balcony"><span class="sr">, view the real estate portfolio</span></a></li>
+        <li><a href="https://www.enriquelopezphoto.com"><img src="images/portrait-shades-1200.webp" srcset="images/portrait-shades-600.webp 600w, images/portrait-shades-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1200" height="1500" loading="lazy" alt="Close-up portrait of a woman in dark sunglasses and gold hoop earrings, finger to her cheek, on a dark backdrop"><span class="sr">, view the portrait and fashion portfolio</span></a></li>
+        <li><a href="https://www.sarealestatephoto.com"><img src="images/re-exterior-1200.webp" srcset="images/re-exterior-600.webp 600w, images/re-exterior-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1200" height="1500" loading="lazy" style="object-position:50% 50%" alt="Front exterior of a two-story limestone and brick home under a clear blue sky"><span class="sr">, view the real estate portfolio</span></a></li>
+        <li><a href="https://www.enriquelopezphoto.com"><img src="images/fashion-vanne-1200.webp" srcset="images/fashion-vanne-600.webp 600w, images/fashion-vanne-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1200" height="1500" loading="lazy" alt="Black and white fashion portrait of Vanne in window light and shadow"><span class="sr">, view the portrait and fashion portfolio</span></a></li>
+        <li><a href="https://www.sarealestatephoto.com"><img src="images/re-dining-1200.webp" srcset="images/re-dining-600.webp 600w, images/re-dining-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1200" height="1500" loading="lazy" style="object-position:50% 50%" alt="Dining room with a vaulted black accent wall, wood table set for six and a fiddle-leaf fig"><span class="sr">, view the real estate portfolio</span></a></li>
+        <li><a href="https://www.enriquelopezphoto.com"><img src="images/portrait-mint-1200.webp" srcset="images/portrait-mint-600.webp 600w, images/portrait-mint-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1199" height="1500" loading="lazy" alt="Close-up portrait of a woman with sleek center-parted hair glancing to the side, on a pale blue backdrop"><span class="sr">, view the portrait and fashion portfolio</span></a></li>
+        <li><a href="https://www.sarealestatephoto.com"><img src="images/re-fireplace-1200.webp" srcset="images/re-fireplace-600.webp 600w, images/re-fireplace-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1200" height="1500" loading="lazy" style="object-position:50% 50%" alt="Living room with a limestone fireplace, built-in wood cabinets and tall windows onto a deck"><span class="sr">, view the real estate portfolio</span></a></li>
+        <li><a href="https://www.enriquelopezphoto.com"><img src="images/fashion-velvet-1200.webp" srcset="images/fashion-velvet-600.webp 600w, images/fashion-velvet-1200.webp 1200w" sizes="(min-width: 900px) 280px, 50vw" width="1200" height="1600" loading="lazy" style="object-position:60% 30%" alt="Fashion portrait of a woman in a black velvet dress leaning against a vintage sofa"><span class="sr">, view the portrait and fashion portfolio</span></a></li>
+      </ul>
     </div>
   </section>
 
